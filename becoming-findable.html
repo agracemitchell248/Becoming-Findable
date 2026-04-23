@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Becoming Findable | The Liberation Series</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep-forest: #1a2e1a;
+  --warm-clay:   #8b4513;
+  --gold:        #c9a84c;
+  --cream:       #f5f0e8;
+  --warm-white:  #faf8f4;
+  --plum:        #4a1942;
+  --sage:        #5a7a4a;
+  --ember:       #c05c2a;
+  --charcoal:    #2c2c2c;
+  --mid:         #6b6b6b;
+  --border:      #e0d8cc;
+  --gold-bg:     #fdf6e3;
+  --plum-bg:     #f5eef5;
+  --sage-bg:     #eef4ee;
+  --ember-bg:    #fdf0ea;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--deep-forest); color: var(--charcoal); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem 5rem; }
+
+.header { text-align: center; margin-bottom: 1.75rem; }
+.logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #fff; letter-spacing: 0.02em; }
+.logo em { font-style: italic; color: var(--gold); }
+.logo-sub { font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.5); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 0.25rem; }
+
+.progress-wrap { width: 100%; max-width: 660px; margin-bottom: 1.25rem; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-bottom: 0.4rem; }
+.progress-track { height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; }
+.progress-fill { height: 3px; background: linear-gradient(90deg, var(--gold) 0%, var(--sage) 100%); border-radius: 2px; transition: width 0.5s ease; width: 0%; }
+
+.card { background: var(--cream); border-radius: 20px; width: 100%; max-width: 660px; box-shadow: 0 8px 40px rgba(0,0,0,0.25); overflow: hidden; }
+.screen { display: none; }
+.screen.active { display: block; }
+.card-body { padding: 2.25rem 2rem 1rem; }
+
+.eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ember); margin-bottom: 0.5rem; }
+.screen-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; line-height: 1.25; color: var(--deep-forest); margin-bottom: 1rem; }
+.screen-desc { font-size: 0.975rem; line-height: 1.7; color: var(--charcoal); margin-bottom: 1.25rem; }
+.divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+.affirmations { background: var(--sage-bg); border-left: 3px solid var(--sage); border-radius: 0 10px 10px 0; padding: 1.25rem 1.5rem; margin: 1.25rem 0; }
+.affirmations p { font-size: 0.92rem; line-height: 1.65; color: #1e3a1a; margin-bottom: 0.5rem; }
+.affirmations p:last-child { margin-bottom: 0; }
+
+.pull-quote { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic; line-height: 1.65; color: var(--deep-forest); border-left: 3px solid var(--gold); padding: 1rem 1.5rem; margin: 1.5rem 0; background: var(--gold-bg); border-radius: 0 10px 10px 0; }
+
+/* ── MEDITATION ── */
+.meditation-player { background: var(--deep-forest); border-radius: 14px; padding: 1.75rem; margin: 1.25rem 0; }
+.meditation-label { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); margin-bottom: 0.5rem; }
+.meditation-desc { font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.65; margin-bottom: 1.25rem; }
+.meditation-player audio { width: 100%; margin-bottom: 0.75rem; }
+.meditation-note { font-size: 0.8rem; color: rgba(255,255,255,0.35); font-style: italic; }
+
+/* ── REFLECT BLOCKS ── */
+.reflect-block { background: var(--warm-white); border: 1.5px solid var(--border); border-radius: 12px; padding: 1.25rem; margin: 0 0 1rem; }
+.reflect-block.sage { background: var(--sage-bg); border-color: var(--sage); }
+.reflect-block.gold { background: var(--gold-bg); border-color: var(--gold); }
+.reflect-block.plum { background: var(--plum-bg); border-color: var(--plum); }
+.reflect-block.ember { background: var(--ember-bg); border-color: var(--ember); }
+.reflect-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-clay); margin-bottom: 0.5rem; }
+.reflect-block.sage .reflect-label { color: var(--sage); }
+.reflect-block.gold .reflect-label { color: var(--warm-clay); }
+.reflect-block.plum .reflect-label { color: var(--plum); }
+.reflect-block.ember .reflect-label { color: var(--ember); }
+.reflect-question { font-size: 0.95rem; line-height: 1.65; color: var(--charcoal); margin-bottom: 0.75rem; }
+textarea { width: 100%; min-height: 110px; border: 1.5px solid var(--border); border-radius: 10px; padding: 0.85rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; resize: vertical; background: #fff; color: var(--charcoal); line-height: 1.6; transition: border-color 0.2s; box-sizing: border-box; }
+textarea:focus { outline: none; border-color: var(--ember); }
+textarea.short { min-height: 75px; }
+textarea::placeholder { color: #b0a898; font-style: italic; }
+
+/* ── BODY STATE ── */
+.body-state-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+.body-state-btn { padding: 0.55rem 1.1rem; border-radius: 20px; border: 1.5px solid var(--border); background: var(--warm-white); font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--charcoal); cursor: pointer; transition: all 0.18s; }
+.body-state-btn:hover { border-color: var(--sage); }
+.body-state-btn.selected { background: var(--sage); border-color: var(--sage); color: #fff; }
+.body-state-note { font-size: 0.83rem; color: var(--mid); font-style: italic; margin-top: 0.5rem; line-height: 1.5; }
+
+/* ── MY PEOPLE ── */
+.people-checks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+.people-check-btn { padding: 0.45rem 0.9rem; border-radius: 16px; border: 1.5px solid var(--border); background: var(--warm-white); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--charcoal); cursor: pointer; transition: all 0.18s; }
+.people-check-btn.selected { background: var(--ember); border-color: var(--ember); color: #fff; }
+
+/* ── VISIBILITY PATHWAYS ── */
+.pathway-cards { display: flex; flex-direction: column; gap: 1rem; margin: 1.25rem 0; }
+.pathway-card { background: var(--warm-white); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; }
+.pathway-card-header { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem; background: var(--cream); border-bottom: 1px solid var(--border); }
+.pathway-icon { font-size: 1.2rem; flex-shrink: 0; }
+.pathway-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--deep-forest); }
+.pathway-card-body { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.pathway-field-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.3rem; }
+.pathway-card textarea { min-height: 72px; }
+
+/* ── ACTIVATION SLIDER ── */
+.activation-wrap { margin-top: 0.5rem; }
+.activation-row { display: flex; align-items: center; gap: 0.75rem; }
+.activation-row input[type="range"] { flex: 1; accent-color: var(--ember); }
+.activation-val { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--ember); min-width: 2rem; text-align: right; }
+.activation-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--mid); margin-top: 0.25rem; }
+
+/* ── ACTIVATION MAP SUMMARY ── */
+.activation-map { background: var(--deep-forest); border-radius: 14px; padding: 1.5rem; margin: 1.5rem 0; }
+.activation-map-title { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--gold); margin-bottom: 1rem; }
+.activation-bar-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+.activation-bar-label { font-size: 0.8rem; color: rgba(255,255,255,0.65); width: 130px; flex-shrink: 0; line-height: 1.3; }
+.activation-bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+.activation-bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; background: var(--sage); }
+.activation-bar-fill.high { background: var(--ember); }
+.activation-bar-fill.mid { background: var(--gold); }
+.activation-bar-num { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: rgba(255,255,255,0.5); width: 20px; text-align: right; flex-shrink: 0; }
+.activation-map-note { font-size: 0.8rem; color: rgba(255,255,255,0.4); font-style: italic; margin-top: 0.5rem; }
+
+/* ── THOUGHT LOOP CHOOSER ── */
+.loop-options { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; }
+.loop-option { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.85rem 1rem; border-radius: 10px; border: 1.5px solid var(--border); background: var(--warm-white); cursor: pointer; transition: all 0.18s; font-size: 0.9rem; color: var(--charcoal); line-height: 1.5; }
+.loop-option:hover { border-color: var(--sage); }
+.loop-option.selected { border-color: var(--sage); background: var(--sage-bg); }
+.loop-option input[type="radio"] { display: none; }
+.loop-check { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; margin-top: 2px; transition: all 0.18s; }
+.loop-option.selected .loop-check { background: var(--sage); border-color: var(--sage); }
+
+/* ── THOUGHT LOOP PRACTICE ── */
+.loop-practice { background: var(--deep-forest); border-radius: 14px; padding: 1.5rem; margin: 1.25rem 0; text-align: center; }
+.loop-practice-eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.loop-practice-thought { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; color: #fff; line-height: 1.5; margin-bottom: 1rem; min-height: 2rem; transition: all 0.3s; }
+.loop-practice-instruction { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 1.25rem; }
+.breath-circles { display: flex; justify-content: center; gap: 1rem; margin-bottom: 0.75rem; }
+.breath-circle { width: 52px; height: 52px; border-radius: 50%; border: 2px solid rgba(201,168,76,0.35); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; transition: all 0.3s; background: transparent; color: rgba(255,255,255,0.2); user-select: none; }
+.breath-circle.done { background: var(--gold); border-color: var(--gold); color: var(--deep-forest); }
+.breath-instruction { font-size: 0.82rem; color: rgba(255,255,255,0.38); font-style: italic; text-align: center; }
+
+/* ── COMMITMENT CARD ── */
+.commitment-card { background: var(--plum-bg); border: 1.5px solid var(--plum); border-radius: 14px; padding: 1.5rem; margin: 1.5rem 0; }
+.commitment-card-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; color: var(--plum); margin-bottom: 1rem; text-align: center; }
+.commitment-statement { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.7; color: var(--deep-forest); text-align: center; padding: 1rem; background: #fff; border-radius: 10px; border: 1px solid var(--border); min-height: 4rem; }
+.commitment-statement em { color: var(--plum); font-style: italic; }
+.commitment-note { font-size: 0.78rem; color: var(--mid); font-style: italic; margin-top: 0.75rem; text-align: center; line-height: 1.5; }
+
+/* ── SAFETY AUDIT ── */
+.audit-wrap { background: var(--deep-forest); border-radius: 14px; padding: 1.75rem; margin: 1.25rem 0; color: rgba(255,255,255,0.85); }
+.audit-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 0.75rem; }
+.audit-question { font-size: 0.92rem; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 1rem; }
+.audit-question strong { color: rgba(255,255,255,0.9); }
+.audit-textarea { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); }
+.audit-textarea::placeholder { color: rgba(255,255,255,0.3); }
+.audit-textarea:focus { border-color: var(--gold); }
+
+/* ── SAFETY SLIDER ── */
+.safety-slider-wrap { margin: 0.75rem 0 1rem; }
+.safety-slider-row { display: flex; align-items: center; gap: 0.75rem; }
+.safety-slider-row input[type="range"] { flex: 1; accent-color: var(--sage); }
+.safety-slider-val { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: var(--gold); min-width: 2.5rem; text-align: right; flex-shrink: 0; }
+.safety-slider-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-top: 0.25rem; }
+.safety-response { font-size: 0.88rem; font-style: italic; color: rgba(255,255,255,0.55); line-height: 1.6; margin-top: 0.75rem; min-height: 1.5rem; transition: all 0.3s; }
+
+/* ── GIFT CARDS ── */
+.gift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.6rem; margin: 1rem 0; }
+.gift-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1rem 0.75rem; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.15); cursor: pointer; transition: all 0.18s; background: rgba(255,255,255,0.05); gap: 0.4rem; }
+.gift-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+.gift-card.selected { border-color: var(--gold); background: rgba(201,168,76,0.15); }
+.gift-emoji { font-size: 1.5rem; }
+.gift-label { font-size: 0.82rem; color: rgba(255,255,255,0.7); line-height: 1.3; }
+.gift-card.selected .gift-label { color: var(--gold); }
+.gift-affirmation { margin-top: 1rem; font-family: 'Playfair Display', serif; font-size: 0.95rem; font-style: italic; color: var(--gold); min-height: 1.5rem; text-align: center; opacity: 0; transition: opacity 0.4s; }
+.gift-affirmation.visible { opacity: 1; }
+
+/* ── BREATH RITUAL CLOSING ── */
+.breath-closing { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 1.25rem; margin-top: 1.25rem; text-align: center; border: 1px solid rgba(255,255,255,0.08); }
+.breath-closing-title { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--gold); margin-bottom: 0.4rem; }
+.breath-closing-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 1rem; }
+
+/* ── NAV ── */
+.nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; border-top: 1px solid var(--border); background: var(--cream); gap: 0.75rem; }
+.btn { padding: 0.7rem 1.5rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; border: none; transition: all 0.18s; }
+.btn-primary { background: var(--ember); color: #fff; }
+.btn-primary:hover { background: #a84a20; }
+.btn-ghost { background: transparent; color: var(--mid); border: 1.5px solid var(--border); }
+.btn-ghost:hover { background: var(--border); color: var(--charcoal); }
+.completion-icon { font-size: 3rem; color: var(--gold); margin-bottom: 1rem; }
+
+@media (max-width: 600px) {
+  .card-body { padding: 1.75rem 1.25rem 1rem; }
+  .nav-bar { padding: 1rem 1.25rem; }
+  .screen-title { font-size: 1.45rem; }
+  .gift-grid { grid-template-columns: repeat(2, 1fr); }
+  .activation-bar-label { width: 100px; font-size: 0.75rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">The <em>Liberation</em> Series</div>
+  <div class="logo-sub">Becoming Findable</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-meta">
+    <span id="stepLabel">Step 1 of 10</span>
+    <span id="stepPct">0%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<div class="card">
+
+  <!-- ══ SCREEN 1 — WELCOME ══ -->
+  <div class="screen active" id="screen1">
+    <div class="card-body">
+      <div class="eyebrow">Welcome Back</div>
+      <h1 class="screen-title">You&rsquo;re not begging for attention.</h1>
+      <p class="screen-desc">In the last part of this work, you did something hard. You named the thought loop that&rsquo;s been running in the background. You traced the pattern. You chose a new anchor.</p>
+      <p class="screen-desc">Now we turn outward — toward the people whose bodies are already carrying the questions your business is built to answer. This is not about marketing tactics. This is about becoming <em>findable</em> to the people your work was made for.</p>
+      <div class="affirmations">
+        <p>✦ &nbsp;Visibility is nervous-system work. We&rsquo;ll move at a pace your body can hold.</p>
+        <p>✦ &nbsp;You don&rsquo;t have to be loud for everyone. You just need to be findable by the right ones.</p>
+        <p>✦ &nbsp;There&rsquo;s no perfect strategy here — only honest, low-cost steps that fit your actual life.</p>
+        <p>✦ &nbsp;You can step away at any time. This work will be here when you return.</p>
+      </div>
+      <p class="screen-desc">We&rsquo;ll begin with a short grounding practice before we map anything.</p>
+    </div>
+    <div class="nav-bar">
+      <span></span>
+      <button class="btn btn-primary" onclick="advance(2)">I&rsquo;m ready &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 2 — MEDITATION ══ -->
+  <div class="screen" id="screen2">
+    <div class="card-body">
+      <div class="eyebrow">Opening Practice</div>
+      <h1 class="screen-title">What I&rsquo;m Looking For Is Looking For Me</h1>
+      <p class="screen-desc">Before we map anything, let I&rsquo;sha ground you in the knowing that your right-fit people already exist — and are already looking for what you carry.</p>
+      <p class="screen-desc">Find somewhere quiet. Let this be your threshold into the outward work.</p>
+      <div class="meditation-player">
+        <div class="meditation-label">Opening Practice &middot; Begin Here. <em>With I&rsquo;sha.</em></div>
+        <p class="meditation-desc">Find a comfortable position and let I&rsquo;sha guide you in. This is your threshold. Cross it slowly.</p>
+        <audio controls>
+          <source src="./audio/meditation-becoming-findable.m4a" type="audio/mp4">
+        </audio>
+        <p class="meditation-note">Take your time. The worksheets will be here when you return.</p>
+      </div>
+      <p class="screen-desc" style="font-size:0.88rem; color:var(--mid); margin-top:1.25rem;">When you feel ready, continue.</p>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-ghost" onclick="advance(1)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="advance(3)">I&rsquo;ve listened &mdash; continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 3 — BODY CHECK-IN ══ -->
+  <div class="screen" id="screen3">
+    <div class="card-body">
+      <div class="eyebrow">Arriving</div>
+      <h1 class="screen-title">Where are you arriving from?</h1>
+      <p class="screen-desc">You just finished some interior work. Before we turn outward, let&rsquo;s notice where you&rsquo;re arriving from. The body you bring into visibility work matters.</p>
+      <p class="screen-desc">What is true for you right now? Select everything that fits.</p>
+
+      <div class="reflect-block">
+        <div class="reflect-label">Right now, my body feels&hellip;</div>
+        <div class="body-state-grid" style="margin-top:0.75rem;">
+          <button class="body-state-btn" onclick="toggleState(this)">Lighter</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Still heavy</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Curious</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Anxious about what comes next</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Grounded</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Tired but willing</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Hopeful</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Resistant</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Ready to turn outward</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Something I can&rsquo;t name yet</button>
+        </div>
+        <p class="body-state-note">Whatever is here is welcome. We&rsquo;re not going anywhere until your body is ready.</p>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-ghost" onclick="advance(2)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="advance(4)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 4 — VISIBILITY TEACHING ══ -->
+  <div class="screen" id="screen4">
+    <div class="card-body">
+      <div class="eyebrow">The Teaching</div>
+      <h1 class="screen-title">Visibility Is Nervous-System Work</h1>
+      <p class="screen-desc">Now we turn outward. This is different work — not excavation, but orientation. Visibility is not just &ldquo;getting in front of more people.&rdquo; It stretches your nervous system. It asks your body to hold more attention, more possibility — and sometimes more rejection or misunderstanding.</p>
+      <p class="screen-desc">So we&rsquo;re not going to throw tactics at you. We&rsquo;re going to look at three pathways that already live inside you — extensions of how you already know how to connect.</p>
+
+      <div class="reflect-block sage">
+        <div class="reflect-label">Pathway One</div>
+        <p class="reflect-question" style="font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; margin-bottom:0.5rem;">Vendor Shows &amp; Pop-Ups</p>
+        <p style="font-size:0.9rem; line-height:1.65; color:var(--charcoal);">Markets, fairs, expos, community events where your people are walking around looking for something that feels like home. Where in your city — or online — are people already gathering around the problem your offer solves?</p>
+      </div>
+
+      <div class="reflect-block gold">
+        <div class="reflect-label">Pathway Two</div>
+        <p class="reflect-question" style="font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; margin-bottom:0.5rem;">Social Media</p>
+        <p style="font-size:0.9rem; line-height:1.65; color:var(--charcoal);">Not as a place where you must be &ldquo;on&rdquo; all the time — but as a place where your story and advocacy can land in front of people already scrolling for answers. We&rsquo;re aiming for <strong>minimum-viable visibility</strong>: small, repeatable actions your nervous system can sustain.</p>
+      </div>
+
+      <div class="reflect-block plum">
+        <div class="reflect-label">Pathway Three</div>
+        <p class="reflect-question" style="font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; margin-bottom:0.5rem;">Word-of-Mouth &amp; Community</p>
+        <p style="font-size:0.9rem; line-height:1.65; color:var(--charcoal);">Past coworkers, friends, former clients, Black business networks, online forums and groups. Word-of-mouth is still one of the most powerful, low-budget tools there is — because people trust recommendations from people they already know.</p>
+      </div>
+
+      <blockquote class="pull-quote">&ldquo;Your job is not to become loud for everyone. Your job is to become findable to the people your nervous system and your work are built for.&rdquo;</blockquote>
+
+      <div class="reflect-block" style="margin-top:0.5rem;">
+        <div class="reflect-label">As you read those three pathways&hellip;</div>
+        <p class="reflect-question">Which one did your body soften toward? Which one made you tighten? Just notice — you don&rsquo;t have to explain it yet.</p>
+        <div class="body-state-grid" style="margin-top:0.5rem;">
+          <button class="body-state-btn" onclick="toggleState(this)">Softened toward vendor shows</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Softened toward social media</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Softened toward word-of-mouth</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Tightened at vendor shows</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Tightened at social media</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Tightened at word-of-mouth</button>
+          <button class="body-state-btn" onclick="toggleState(this)">Body went flat — no strong signal yet</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-ghost" onclick="advance(3)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="advance(5)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 5 — MY PEOPLE ══ -->
+  <div class="screen" id="screen5">
+    <div class="card-body">
+      <div class="eyebrow">Who Are My People?</div>
+      <h1 class="screen-title">Real people with real bodies.</h1>
+      <p class="screen-desc">Not a target market. Not a customer avatar. People whose nervous systems would exhale in your presence — people whose unspoken question your work was built to answer.</p>
+
+      <div class="reflect-block sage">
+        <div class="reflect-label">Who They Are</div>
+        <p class="reflect-question">The people who are most likely looking for me right now are&hellip;</p>
+        <textarea id="ws2_who" placeholder="Be specific. 'Black women in mid-career, burned out from nonprofit work.' That kind of specific."></textarea>
+      </div>
+
+      <p class="screen-desc" style="font-size:0.9rem; margin-bottom:0.5rem;">Their bodies are probably feeling&hellip;</p>
+      <div class="people-checks" id="bodyFeelGrid">
+        <button class="people-check-btn" onclick="toggleCheck(this)">Overworked</button>
+        <button class="people-check-btn" onclick="toggleCheck(this)">Anxious</button>
+        <button class="people-check-btn" onclick="toggleCheck(this)">Numb</button>
+        <button class="people-check-btn" onclick="toggleCheck(this)">Angry</button>
+        <button class="people-check-btn" onclick="toggleCheck(this)">Hopeful</button>
+        <button class="people-check-btn" onclick="toggleCheck(this)">Confused</button>
+        <button class="people-check-btn" onclick="toggleCheck(this)">Grieving</button>
+        <button class="people-check-btn" onclick="toggleCheck(this)">Burned out</button>
+        <button class="people-check-btn" onclick="toggleCheck(this)">Searching</button>
+        <button class="people-check-btn" onclick="toggleCheck(this)">Invisible</button>
+      </div>
+
+      <div class="reflect-block sage">
+        <div class="reflect-label">What They Need</div>
+        <p class="reflect-question">Three things they wish someone would help them with are&hellip;</p>
+        <textarea id="ws2_needs" placeholder="1. &#10;2. &#10;3. " style="min-height:90px;"></textarea>
+      </div>
+
+      <div class="reflect-block ember">
+        <div class="reflect-label">Speak Directly to Them</div>
+        <p class="reflect-question">Write one sentence <em>to</em> that person — not about them. As if they&rsquo;re right in front of you.</p>
+        <textarea id="ws2_direct" placeholder="'To the person who needs this: ___'" class="short"></textarea>
+      </div>
+
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-ghost" onclick="advance(4)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="advance(6)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 6 — VISIBILITY PATHWAYS ══ -->
+  <div class="screen" id="screen6">
+    <div class="card-body">
+      <div class="eyebrow">Where Are They Already Looking?</div>
+      <h1 class="screen-title">Map the pathways.</h1>
+      <p class="screen-desc">For each pathway, name specific real places. Then rate how activated your body feels about showing up there. Zero means calm. Ten means your nervous system is not ready.</p>
+      <p class="screen-desc" style="font-size:0.88rem; color:var(--mid);">You don&rsquo;t have to do all of these. You&rsquo;re just mapping what&rsquo;s there.</p>
+
+      <div class="pathway-cards">
+        <div class="pathway-card">
+          <div class="pathway-card-header">
+            <span class="pathway-icon">🌿</span>
+            <div class="pathway-name">Vendor Shows &amp; Pop-Ups</div>
+          </div>
+          <div class="pathway-card-body">
+            <div>
+              <div class="pathway-field-label">Where they&rsquo;re already looking</div>
+              <textarea id="p1_where" placeholder="e.g. local Black business markets, wellness fairs, church events, community expos&hellip;" style="min-height:70px;"></textarea>
+            </div>
+            <div>
+              <div class="pathway-field-label">Low-cost ways I can show up</div>
+              <textarea id="p1_how" placeholder="e.g. share a table with another vendor, start with a very small local market&hellip;" style="min-height:70px;"></textarea>
+            </div>
+            <div>
+              <div class="pathway-field-label">Body activation (0 = calm &middot; 10 = not ready)</div>
+              <div class="activation-wrap">
+                <div class="activation-row">
+                  <input type="range" min="0" max="10" value="5" step="1" id="p1_activation" oninput="updateActivation('p1')">
+                  <span class="activation-val" id="p1_val">5</span>
+                </div>
+                <div class="activation-labels"><span>0 &mdash; Calm</span><span>10 &mdash; Not ready</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pathway-card">
+          <div class="pathway-card-header">
+            <span class="pathway-icon">🌿</span>
+            <div class="pathway-name">Social Media</div>
+          </div>
+          <div class="pathway-card-body">
+            <div>
+              <div class="pathway-field-label">Where they&rsquo;re already looking</div>
+              <textarea id="p2_where" placeholder="e.g. specific IG pages, hashtags, Facebook groups, LinkedIn communities&hellip;" style="min-height:70px;"></textarea>
+            </div>
+            <div>
+              <div class="pathway-field-label">Low-cost ways I can show up</div>
+              <textarea id="p2_how" placeholder="e.g. one story per week, value post in a group, go live once this month&hellip;" style="min-height:70px;"></textarea>
+            </div>
+            <div>
+              <div class="pathway-field-label">Body activation (0 = calm &middot; 10 = not ready)</div>
+              <div class="activation-wrap">
+                <div class="activation-row">
+                  <input type="range" min="0" max="10" value="5" step="1" id="p2_activation" oninput="updateActivation('p2')">
+                  <span class="activation-val" id="p2_val">5</span>
+                </div>
+                <div class="activation-labels"><span>0 &mdash; Calm</span><span>10 &mdash; Not ready</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pathway-card">
+          <div class="pathway-card-header">
+            <span class="pathway-icon">🌿</span>
+            <div class="pathway-name">Word-of-Mouth &amp; Referrals</div>
+          </div>
+          <div class="pathway-card-body">
+            <div>
+              <div class="pathway-field-label">Where they&rsquo;re already looking</div>
+              <textarea id="p3_where" placeholder="e.g. former coworkers, past clients, Black business networks, alumni groups&hellip;" style="min-height:70px;"></textarea>
+            </div>
+            <div>
+              <div class="pathway-field-label">Low-cost ways I can show up</div>
+              <textarea id="p3_how" placeholder="e.g. ask three people for referrals, send a personal note to a former colleague&hellip;" style="min-height:70px;"></textarea>
+            </div>
+            <div>
+              <div class="pathway-field-label">Body activation (0 = calm &middot; 10 = not ready)</div>
+              <div class="activation-wrap">
+                <div class="activation-row">
+                  <input type="range" min="0" max="10" value="5" step="1" id="p3_activation" oninput="updateActivation('p3')">
+                  <span class="activation-val" id="p3_val">5</span>
+                </div>
+                <div class="activation-labels"><span>0 &mdash; Calm</span><span>10 &mdash; Not ready</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pathway-card">
+          <div class="pathway-card-header">
+            <span class="pathway-icon">🌿</span>
+            <div class="pathway-name">Forums &amp; Community Spaces</div>
+          </div>
+          <div class="pathway-card-body">
+            <div>
+              <div class="pathway-field-label">Where they&rsquo;re already looking</div>
+              <textarea id="p4_where" placeholder="e.g. online forums, Slack communities, Reddit, neighborhood groups, Meetup&hellip;" style="min-height:70px;"></textarea>
+            </div>
+            <div>
+              <div class="pathway-field-label">Low-cost ways I can show up</div>
+              <textarea id="p4_how" placeholder="e.g. share value in a forum, answer questions, introduce myself in a community&hellip;" style="min-height:70px;"></textarea>
+            </div>
+            <div>
+              <div class="pathway-field-label">Body activation (0 = calm &middot; 10 = not ready)</div>
+              <div class="activation-wrap">
+                <div class="activation-row">
+                  <input type="range" min="0" max="10" value="5" step="1" id="p4_activation" oninput="updateActivation('p4')">
+                  <span class="activation-val" id="p4_val">5</span>
+                </div>
+                <div class="activation-labels"><span>0 &mdash; Calm</span><span>10 &mdash; Not ready</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVATION MAP -->
+      <div class="activation-map" id="activationMap">
+        <div class="activation-map-title">Your Body&rsquo;s Activation Map</div>
+        <div class="activation-bar-row">
+          <div class="activation-bar-label">Vendor Shows</div>
+          <div class="activation-bar-track"><div class="activation-bar-fill" id="bar_p1" style="width:50%"></div></div>
+          <div class="activation-bar-num" id="barnum_p1">5</div>
+        </div>
+        <div class="activation-bar-row">
+          <div class="activation-bar-label">Social Media</div>
+          <div class="activation-bar-track"><div class="activation-bar-fill" id="bar_p2" style="width:50%"></div></div>
+          <div class="activation-bar-num" id="barnum_p2">5</div>
+        </div>
+        <div class="activation-bar-row">
+          <div class="activation-bar-label">Word-of-Mouth</div>
+          <div class="activation-bar-track"><div class="activation-bar-fill" id="bar_p3" style="width:50%"></div></div>
+          <div class="activation-bar-num" id="barnum_p3">5</div>
+        </div>
+        <div class="activation-bar-row">
+          <div class="activation-bar-label">Forums &amp; Community</div>
+          <div class="activation-bar-track"><div class="activation-bar-fill" id="bar_p4" style="width:50%"></div></div>
+          <div class="activation-bar-num" id="barnum_p4">5</div>
+        </div>
+        <p class="activation-map-note">Lower scores = more nervous-system room. The lowest bar is your starting place.</p>
+      </div>
+
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-ghost" onclick="advance(5)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="advance(7)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 7 — CHOOSING MY NEXT STEP + THOUGHT LOOP PRACTICE ══ -->
+  <div class="screen" id="screen7">
+    <div class="card-body">
+      <div class="eyebrow">Choosing My Next Step</div>
+      <h1 class="screen-title">One step. From a regulated place.</h1>
+      <p class="screen-desc">Look at your activation map. Not the most exciting pathway — the <em>safest</em> one for your nervous system right now. That&rsquo;s the one.</p>
+
+      <div class="reflect-block sage">
+        <div class="reflect-label">The Safest Pathway</div>
+        <p class="reflect-question">Looking at my activation map, the pathway that feels like the safest next step right now is&hellip;</p>
+        <textarea id="ws2_pathway" placeholder="Name it. And notice what your body does when you name it." class="short"></textarea>
+      </div>
+
+      <div class="reflect-block">
+        <div class="reflect-label">One Visibility Action</div>
+        <p class="reflect-question">One visibility action I can take in that pathway in the next 7 days that costs little to no money is&hellip;</p>
+        <textarea id="ws2_action" placeholder="Keep it honest and small. Something your nervous system can actually carry." class="short"></textarea>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="screen-desc" style="font-size:0.9rem; margin-bottom:0.75rem;">The thought that will support me as I take this step is:</p>
+
+      <div class="loop-options">
+        <label class="loop-option" onclick="selectLoop(this); updateLoopPractice()">
+          <input type="radio" name="loop" value="1">
+          <span class="loop-check"></span>
+          <span>&ldquo;What I&rsquo;m looking for, is looking for me.&rdquo;</span>
+        </label>
+        <label class="loop-option" onclick="selectLoop(this); updateLoopPractice()">
+          <input type="radio" name="loop" value="2">
+          <span class="loop-check"></span>
+          <span>&ldquo;My idea fills a real gap.&rdquo;</span>
+        </label>
+        <label class="loop-option" onclick="selectLoop(this); updateLoopPractice()">
+          <input type="radio" name="loop" value="3">
+          <span class="loop-check"></span>
+          <span>&ldquo;The right people are already on their way to me.&rdquo;</span>
+        </label>
+        <label class="loop-option" onclick="selectLoop(this); updateLoopPractice()">
+          <input type="radio" name="loop" value="4">
+          <span class="loop-check"></span>
+          <span>&ldquo;I don&rsquo;t have to chase. I&rsquo;m meeting a need that already exists.&rdquo;</span>
+        </label>
+      </div>
+
+      <div class="reflect-block sage" style="margin-top:0.75rem;">
+        <div class="reflect-label">Or Write Your Own</div>
+        <textarea id="ws2_loop" placeholder="Write the thought that actually feels true for your body right now." class="short" oninput="updateLoopPracticeCustom()"></textarea>
+      </div>
+
+      <!-- THOUGHT LOOP PRACTICE -->
+      <div class="loop-practice" id="loopPractice" style="display:none;">
+        <div class="loop-practice-eyebrow">Say it out loud &mdash; three times</div>
+        <div class="loop-practice-thought" id="loopPracticeThought"></div>
+        <p class="loop-practice-instruction">Say it once &mdash; slowly, like you mean it. Then tap the circle. Say it again. Tap. One more time. Tap.</p>
+        <div class="breath-circles">
+          <div class="breath-circle" id="lp1" onclick="markLoopBreath(1)">&#9675;</div>
+          <div class="breath-circle" id="lp2" onclick="markLoopBreath(2)">&#9675;</div>
+          <div class="breath-circle" id="lp3" onclick="markLoopBreath(3)">&#9675;</div>
+        </div>
+        <p class="breath-instruction" id="lpNote">Say it. Feel it. Then tap.</p>
+      </div>
+
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-ghost" onclick="advance(6)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="advance(8)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 8 — VISIBILITY COMMITMENT CARD ══ -->
+  <div class="screen" id="screen8">
+    <div class="card-body">
+      <div class="eyebrow">Your Commitment</div>
+      <h1 class="screen-title">Carry this with you.</h1>
+      <p class="screen-desc">Here is what you just chose. You can screenshot this and keep it somewhere you&rsquo;ll see it this week.</p>
+
+      <div class="commitment-card">
+        <div class="commitment-card-title">My Visibility Commitment</div>
+        <div class="commitment-statement" id="commitmentStatement">
+          <em>Your commitment will appear here once you&rsquo;ve completed the previous screen.</em>
+        </div>
+        <p class="commitment-note">Screenshot this. Put it somewhere your body will see it — your phone lock screen, a sticky note, the back of your hand.</p>
+      </div>
+
+      <div class="reflect-block sage">
+        <div class="reflect-label">What Does Your Body Do When You Read That?</div>
+        <p class="reflect-question">Not what you think about it. What happens in your chest, your shoulders, your breath?</p>
+        <textarea id="ws2_commitment_response" placeholder="Just notice. Even a word is enough." class="short"></textarea>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-ghost" onclick="advance(7)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="advance(9)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 9 — SAFETY AUDIT ══ -->
+  <div class="screen" id="screen9">
+    <div class="card-body">
+      <div class="eyebrow">Safety Audit &middot; Closing</div>
+      <h1 class="screen-title">Before Any Next Move</h1>
+      <p class="screen-desc">You&rsquo;ve done big work here. You named your people, mapped the pathways, and chose a step. Now I want to check in with the part of you that has to actually live with that step.</p>
+      <p class="screen-desc">Bring your visibility step to mind. Then ask yourself, softly:</p>
+
+      <div class="audit-wrap">
+
+        <div class="audit-title">The Safety Check</div>
+        <p class="audit-question"><strong>Does this step feel safe enough for my body today?</strong></p>
+        <div class="safety-slider-wrap">
+          <div class="safety-slider-row">
+            <input type="range" min="0" max="10" value="5" step="1" id="safetySlider" oninput="updateSafetyResponse()">
+            <span class="safety-slider-val" id="safetyVal">5</span>
+          </div>
+          <div class="safety-slider-labels"><span>0 &mdash; Not safe yet</span><span>10 &mdash; Body is ready</span></div>
+          <p class="safety-response" id="safetyResponse"></p>
+        </div>
+
+        <div style="height:1px; background:rgba(255,255,255,0.1); margin:1.25rem 0;"></div>
+
+        <div class="audit-title">The Question</div>
+        <p class="audit-question"><strong>What do I need more of if I&rsquo;m going to keep up this pace?</strong><br>More rest, more slowness, more beauty, more joy, more movement?</p>
+        <textarea id="audit_need" class="audit-textarea" placeholder="Name it honestly. Your body already knows."></textarea>
+
+        <div style="height:1px; background:rgba(255,255,255,0.1); margin:1.25rem 0;"></div>
+
+        <div class="audit-title">The Gift</div>
+        <p class="audit-question">What can you give yourself today so your nervous system feels cared for?</p>
+
+        <div class="gift-grid">
+          <div class="gift-card" onclick="selectGift(this, &quot;a warm bath or shower&quot;)">
+            <span class="gift-emoji">🛁</span>
+            <span class="gift-label">A warm bath or shower</span>
+          </div>
+          <div class="gift-card" onclick="selectGift(this, &quot;a walk outside&quot;)">
+            <span class="gift-emoji">🌿</span>
+            <span class="gift-label">A walk outside</span>
+          </div>
+          <div class="gift-card" onclick="selectGift(this, &quot;coloring or doodling&quot;)">
+            <span class="gift-emoji">🎨</span>
+            <span class="gift-label">Coloring or doodling</span>
+          </div>
+          <div class="gift-card" onclick="selectGift(this, &quot;messy journaling&quot;)">
+            <span class="gift-emoji">📓</span>
+            <span class="gift-label">Messy journaling</span>
+          </div>
+          <div class="gift-card" onclick="selectGift(this, &quot;dancing to one song&quot;)">
+            <span class="gift-emoji">🎵</span>
+            <span class="gift-label">Dancing to one song</span>
+          </div>
+          <div class="gift-card" onclick="selectGift(this, &quot;gentle movement&quot;)">
+            <span class="gift-emoji">🧘🏾‍♀️</span>
+            <span class="gift-label">Gentle movement</span>
+          </div>
+        </div>
+
+        <div class="gift-affirmation" id="giftAffirmation"></div>
+
+        <!-- BREATH CLOSING RITUAL -->
+        <div class="breath-closing">
+          <div class="breath-closing-title">Before you go</div>
+          <p class="breath-closing-desc">Take three slow breaths. Let your nervous system register that this step is complete — not abandoned, not unfinished. Done, for now.</p>
+          <div class="breath-circles">
+            <div class="breath-circle" id="cb1" onclick="markClosingBreath(1)">&#9675;</div>
+            <div class="breath-circle" id="cb2" onclick="markClosingBreath(2)">&#9675;</div>
+            <div class="breath-circle" id="cb3" onclick="markClosingBreath(3)">&#9675;</div>
+          </div>
+          <p class="breath-instruction" id="cbNote">Inhale slowly. Exhale. Then tap.</p>
+        </div>
+
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="btn btn-ghost" onclick="advance(8)">&larr; Back</button>
+      <button class="btn btn-primary" onclick="advance(10)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 10 — COMPLETION ══ -->
+  <div class="screen" id="screen10">
+    <div class="card-body" style="padding: 2.5rem 2rem 1rem; text-align:center;">
+
+      <div class="completion-icon">🌿</div>
+      <h2 class="screen-title" style="text-align:center;">You showed up for yourself today.</h2>
+      <p class="screen-desc" style="text-align:center;">That took courage. The work you did here lives in your body now. It doesn&rsquo;t disappear when you close this tab.</p>
+
+      <div style="background:var(--gold-bg); border-left:3px solid var(--gold); border-radius:0 12px 12px 0; padding:1.25rem 1.5rem; margin:1.5rem 0; text-align:left;">
+        <div style="font-size:0.7rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--warm-clay); margin-bottom:0.85rem;">What you completed today</div>
+        <div style="display:flex; flex-direction:column; gap:0.6rem;">
+          <div style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--charcoal); line-height:1.5;"><span style="color:var(--sage); flex-shrink:0; margin-top:1px;">🌿</span>Named who your people are and what their bodies are carrying</div>
+          <div style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--charcoal); line-height:1.5;"><span style="color:var(--sage); flex-shrink:0; margin-top:1px;">🌿</span>Spoke directly to the person who needs your work</div>
+          <div style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--charcoal); line-height:1.5;"><span style="color:var(--sage); flex-shrink:0; margin-top:1px;">🌿</span>Mapped the pathways and rated your body&rsquo;s activation for each</div>
+          <div style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--charcoal); line-height:1.5;"><span style="color:var(--sage); flex-shrink:0; margin-top:1px;">🌿</span>Practiced your supportive thought loop out loud, three times</div>
+          <div style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--charcoal); line-height:1.5;"><span style="color:var(--sage); flex-shrink:0; margin-top:1px;">🌿</span>Built your Visibility Commitment — one step, from a regulated place</div>
+          <div style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--charcoal); line-height:1.5;"><span style="color:var(--sage); flex-shrink:0; margin-top:1px;">🌿</span>Did a Safety Audit before any next move</div>
+          <div style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--charcoal); line-height:1.5;"><span style="color:var(--sage); flex-shrink:0; margin-top:1px;">🌿</span>Gifted your nervous system something it needed</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.25rem; background:var(--deep-forest); border-radius:16px; padding:1.75rem 1.5rem 1.5rem; text-align:center;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:0.6rem; margin-bottom:0.5rem;">
+          <span style="font-size:1.4rem; line-height:1;">🌿</span>
+          <p style="font-family:'Playfair Display',serif; font-weight:600; font-size:1.05rem; color:#fff; margin:0;">Download Your Reflections</p>
+        </div>
+        <p style="font-size:0.85rem; color:rgba(255,255,255,0.55); line-height:1.6; margin-bottom:1.25rem;">A formatted record of everything you wrote today &mdash; yours to keep.</p>
+        <button onclick="downloadPDF()" style="display:block; width:100%; background:var(--ember); color:#fff; font-family:'DM Sans',sans-serif; font-weight:600; font-size:0.95rem; letter-spacing:0.03em; padding:1rem 1.5rem; border-radius:10px; border:none; cursor:pointer;" onmouseover="this.style.background='#a84a20'" onmouseout="this.style.background='var(--ember)'">Download PDF &rarr;</button>
+        <p style="margin-top:0.85rem; font-size:0.75rem; font-style:italic; color:rgba(255,255,255,0.3);">Saves to your device. Private &mdash; nothing leaves your browser.</p>
+      </div>
+
+      <div style="margin-top:1.25rem; padding:2rem 1.5rem; background:linear-gradient(135deg, #3a2010, #2a1a0e); border:1px solid rgba(201,168,76,0.25); border-radius:16px; text-align:center; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:-10px; right:16px; font-size:5rem; opacity:0.07; pointer-events:none; user-select:none;">🍵</div>
+        <p style="font-size:0.68rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--ember); margin-bottom:0.65rem; font-weight:500;">You Don&rsquo;t Have to Do This Alone</p>
+        <h3 style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.45rem; color:#fff; margin-bottom:0.85rem;">Come Have Tea With Us</h3>
+        <p style="font-size:0.88rem; color:rgba(255,255,255,0.6); line-height:1.75; margin-bottom:1.5rem;">Pull up a chair. Ask the real questions. Be witnessed.</p>
+        <a href="https://www.unbrokenpathways.org/isha-gaines-med-lpc" target="_blank" style="display:inline-block; background:var(--gold); color:#1a2e1a; font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.95rem; letter-spacing:0.06em; padding:16px 40px; border-radius:50px; text-decoration:none; box-shadow:0 4px 20px rgba(201,168,76,0.3);">Let&rsquo;s Rise Together &rarr;</a>
+        <p style="margin-top:1rem; font-size:0.78rem; font-style:italic; color:rgba(255,255,255,0.35);">Sessions are intimate by design. Come as you are.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /card -->
+
+<script>
+let currentScreen = 1;
+const TOTAL_SCREENS = 10;
+
+function advance(n) {
+  const current = document.getElementById('screen' + currentScreen);
+  const next = document.getElementById('screen' + n);
+  if (!next) return;
+  current.classList.remove('active');
+  next.classList.add('active');
+  currentScreen = n;
+  updateProgress(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n === 8) buildCommitmentCard();
+}
+
+function updateProgress(step) {
+  const pct = Math.round(((step - 1) / (TOTAL_SCREENS - 1)) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('stepLabel').textContent = 'Step ' + step + ' of ' + TOTAL_SCREENS;
+  document.getElementById('stepPct').textContent = pct + '%';
+}
+
+function toggleCheck(btn) { btn.classList.toggle('selected'); }
+function toggleState(btn) { btn.classList.toggle('selected'); }
+
+function selectLoop(el) {
+  document.querySelectorAll('.loop-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function getSelectedLoop() {
+  const selected = document.querySelector('.loop-option.selected');
+  if (selected) return selected.querySelector('span:last-child').textContent.replace(/[""]/g, '');
+  const custom = document.getElementById('ws2_loop').value.trim();
+  return custom || null;
+}
+
+function updateLoopPractice() {
+  const thought = getSelectedLoop();
+  if (!thought) return;
+  document.getElementById('loopPracticeThought').textContent = thought;
+  document.getElementById('loopPractice').style.display = 'block';
+  loopBreathCount = 0;
+  ['lp1','lp2','lp3'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('done');
+    el.textContent = '\u25CB';
+  });
+  document.getElementById('lpNote').textContent = 'Say it. Feel it. Then tap.';
+}
+
+function updateLoopPracticeCustom() {
+  const val = document.getElementById('ws2_loop').value.trim();
+  if (!val) return;
+  document.querySelectorAll('.loop-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById('loopPracticeThought').textContent = val;
+  document.getElementById('loopPractice').style.display = 'block';
+}
+
+let loopBreathCount = 0;
+function markLoopBreath(n) {
+  if (n !== loopBreathCount + 1) return;
+  loopBreathCount = n;
+  const el = document.getElementById('lp' + n);
+  el.classList.add('done');
+  el.textContent = '\u2726';
+  const notes = ['Say it again. Let it land.', 'One more time. Mean it.', 'That\'s three. Your body heard you.'];
+  document.getElementById('lpNote').textContent = notes[n - 1];
+}
+
+function updateActivation(prefix) {
+  const val = parseInt(document.getElementById(prefix + '_activation').value);
+  document.getElementById(prefix + '_val').textContent = val;
+  const bar = document.getElementById('bar_' + prefix);
+  const barNum = document.getElementById('barnum_' + prefix);
+  bar.style.width = (val * 10) + '%';
+  barNum.textContent = val;
+  bar.className = 'activation-bar-fill';
+  if (val >= 7) bar.classList.add('high');
+  else if (val >= 4) bar.classList.add('mid');
+}
+
+function buildCommitmentCard() {
+  const action = document.getElementById('ws2_action').value.trim();
+  const pathway = document.getElementById('ws2_pathway').value.trim();
+  const loop = getSelectedLoop();
+  const card = document.getElementById('commitmentStatement');
+  if (!action && !pathway && !loop) {
+    card.innerHTML = '<em>Go back and complete the previous screen to generate your commitment.</em>';
+    return;
+  }
+  const actionText = action || '[your visibility action]';
+  const pathwayText = pathway || '[your pathway]';
+  const loopText = loop || '[your supportive thought]';
+  card.innerHTML = 'In the next 7 days, I will <em>' + actionText + '</em> through <em>' + pathwayText + '</em>, anchored by the thought: <em>&ldquo;' + loopText + '&rdquo;</em>';
+}
+
+function updateSafetyResponse() {
+  const val = parseInt(document.getElementById('safetySlider').value);
+  document.getElementById('safetyVal').textContent = val;
+  const responses = {
+    low: 'That\'s important information. What would make it one point safer? Name that before you move.',
+    mid: 'Your body is cautious but willing. That\'s enough to begin. Move slowly.',
+    high: 'Your nervous system is ready. Trust that. Take the step.'
+  };
+  const r = val <= 3 ? responses.low : val <= 6 ? responses.mid : responses.high;
+  document.getElementById('safetyResponse').textContent = r;
+}
+
+let selectedGift = '';
+function selectGift(card, label) {
+  document.querySelectorAll('.gift-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedGift = label;
+  const aff = document.getElementById('giftAffirmation');
+  aff.textContent = '"Today, I\'m gifting myself ' + label + ' as I grow this business."';
+  aff.classList.add('visible');
+}
+
+let closingBreathCount = 0;
+function markClosingBreath(n) {
+  if (n !== closingBreathCount + 1) return;
+  closingBreathCount = n;
+  const el = document.getElementById('cb' + n);
+  el.classList.add('done');
+  el.textContent = '\u2726';
+  const notes = ['Good. Two more.', 'One more.', 'That\'s all three. This step is complete.'];
+  document.getElementById('cbNote').textContent = notes[n - 1];
+}
+
+function downloadPDF() {
+  const fields = [
+    { label: 'Who My People Are', id: 'ws2_who' },
+    { label: 'What They Need', id: 'ws2_needs' },
+    { label: 'Speaking Directly to Them', id: 'ws2_direct' },
+    { label: 'Vendor Shows — Where They\'re Looking', id: 'p1_where' },
+    { label: 'Vendor Shows — How I Can Show Up', id: 'p1_how' },
+    { label: 'Social Media — Where They\'re Looking', id: 'p2_where' },
+    { label: 'Social Media — How I Can Show Up', id: 'p2_how' },
+    { label: 'Word of Mouth — Where They\'re Looking', id: 'p3_where' },
+    { label: 'Word of Mouth — How I Can Show Up', id: 'p3_how' },
+    { label: 'Forums & Community — Where They\'re Looking', id: 'p4_where' },
+    { label: 'Forums & Community — How I Can Show Up', id: 'p4_how' },
+    { label: 'The Safest Pathway Right Now', id: 'ws2_pathway' },
+    { label: 'My Visibility Action This Week', id: 'ws2_action' },
+    { label: 'My Body\'s Response to My Commitment', id: 'ws2_commitment_response' },
+    { label: 'What I Need More Of', id: 'audit_need' },
+  ];
+
+  const commitmentEl = document.getElementById('commitmentStatement');
+  const commitmentText = commitmentEl ? commitmentEl.innerText : '';
+  const safetyVal = document.getElementById('safetySlider') ? document.getElementById('safetySlider').value : '';
+
+  let content = '<html><head><style>body{font-family:Georgia,serif;max-width:600px;margin:40px auto;color:#2c2c2c;line-height:1.7;}h1{font-size:1.5rem;color:#1a2e1a;margin-bottom:0.25rem;}.subtitle{font-size:0.85rem;color:#6b6b6b;margin-bottom:2rem;font-style:italic;}.entry{margin-bottom:1.75rem;border-left:3px solid #c9a84c;padding-left:1rem;}.label{font-size:0.7rem;font-weight:bold;letter-spacing:0.1em;text-transform:uppercase;color:#8b4513;margin-bottom:0.35rem;}.value{font-size:0.95rem;color:#2c2c2c;white-space:pre-wrap;}.empty{color:#b0a898;font-style:italic;}.footer{margin-top:3rem;font-size:0.8rem;color:#b0a898;font-style:italic;border-top:1px solid #e0d8cc;padding-top:1rem;}</style></head><body>';
+  content += '<h1>Becoming Findable</h1>';
+  content += '<div class="subtitle">The Liberation Series &middot; Your Reflections &middot; ' + new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) + '</div>';
+
+  if (commitmentText) {
+    content += '<div class="entry"><div class="label">My Visibility Commitment</div><div class="value">' + commitmentText + '</div></div>';
+  }
+  if (safetyVal) {
+    content += '<div class="entry"><div class="label">Safety Check Score</div><div class="value">' + safetyVal + ' / 10</div></div>';
+  }
+
+  fields.forEach(function(f) {
+    const el = document.getElementById(f.id);
+    const val = el ? el.value.trim() : '';
+    content += '<div class="entry"><div class="label">' + f.label + '</div><div class="value ' + (val ? '' : 'empty') + '">' + (val || 'Not completed') + '</div></div>';
+  });
+
+  content += '<div class="footer">This reflection is private. Nothing was sent anywhere — it was generated entirely in your browser.</div></body></html>';
+
+  const blob = new Blob([content], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'becoming-findable-reflections.html';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Initialize safety response on load
+document.addEventListener('DOMContentLoaded', function() {
+  updateSafetyResponse();
+});
+</script>
+</body>
+</html>
